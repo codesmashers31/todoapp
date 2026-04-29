@@ -11,7 +11,7 @@ const [editId,setEditId] = useState("")
  const getDatas = async ()=>{
   try {
 
-    const getbackendData = await axios.get("http://localhost:5000/api/todo/gettask")
+    const getbackendData = await axios.get("https://todoapp-y9le.onrender.com/api/todo/gettask")
    
     setShowData(getbackendData.data.getData)
 
@@ -47,7 +47,7 @@ const handleAdd = async (e)=>{
 
   try {
 
-   const addTask = await axios.post("http://localhost:5000/api/todo/createtask",formDatas)
+   const addTask = await axios.post("https://todoapp-y9le.onrender.com/api/todo/createtask",formDatas)
    alert(addTask.data.msg)
    
    setFormDatas({taskName:"",taskType:"",taskDate:""})
@@ -78,7 +78,7 @@ const handleUpdate = async(e)=>{
 
   try {
 
-    const updateData = await axios.put(`http://localhost:5000/api/todo/updatetask/${editId}`,formDatas)
+    const updateData = await axios.put(`https://todoapp-y9le.onrender.com/api/todo/updatetask/${editId}`,formDatas)
     alert(updateData.data.msg)
     setEditId("")
     setFormDatas({taskName:"",taskType:"",taskDate:""})
@@ -101,7 +101,7 @@ const handleDelete = async(userid)=>{
 
   try {
 
-    const deteleData = await axios.delete(`http://localhost:5000/api/todo/deletetask/${userid}`)
+    const deteleData = await axios.delete(`https://todoapp-y9le.onrender.com/api/todo/deletetask/${userid}`)
     alert(deteleData.data.msg)
     getDatas()
     
